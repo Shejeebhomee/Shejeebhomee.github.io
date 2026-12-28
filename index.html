@@ -94,6 +94,23 @@ footer p { color: var(--soft); margin-bottom: .5rem; }
   .rows > li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Moving background: soft color glows that drift and slowly change color */
+:root { --glow1: rgba(242,182,60,.28); --glow2: rgba(80,110,255,.38); --glow3: rgba(210,70,170,.26); }
+:root[data-theme="light"] { --glow1: rgba(242,182,60,.30); --glow2: rgba(80,120,255,.22); --glow3: rgba(230,90,180,.18); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --glow1: rgba(242,182,60,.30); --glow2: rgba(80,120,255,.22); --glow3: rgba(230,90,180,.18); } }
+body::before {
+  content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(30% 28% at 22% 30%, var(--glow1), transparent 70%),
+    radial-gradient(32% 30% at 78% 22%, var(--glow2), transparent 70%),
+    radial-gradient(36% 32% at 60% 80%, var(--glow3), transparent 70%);
+  will-change: transform, filter;
+  animation: glow-drift 28s ease-in-out infinite alternate, glow-color 24s linear infinite;
+}
+@keyframes glow-drift { to { transform: translate3d(6%, -5%, 0) rotate(10deg) scale(1.12); } }
+@keyframes glow-color { to { filter: hue-rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 </style>
 </head>
 <body>
