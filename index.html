@@ -32,7 +32,7 @@ try { const t = localStorage.getItem("theme"); if (t) document.documentElement.d
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.65 "Hanken Grotesk", system-ui, sans-serif; }
+body { background: radial-gradient(1100px 700px at 5% -10%, color-mix(in srgb, var(--accent) 14%, var(--bg)), transparent 70%) no-repeat, radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1.6px) 0 0 / 24px 24px, var(--bg); }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .25em; }
