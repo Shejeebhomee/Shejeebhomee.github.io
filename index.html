@@ -95,6 +95,9 @@ footer p { color: var(--soft); margin-bottom: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.top button svg { width: 1.2rem; height: 1.2rem; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.top button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; border-radius: 50%; }
+
 /* Roadmap timeline: newest on the left, earlier to the right */
 .rm { overflow-x: auto; padding-bottom: .25rem; }
 .rm-inner { min-width: 640px; }
@@ -180,7 +183,7 @@ body::before {
     <a href="#teaching">Teaching</a>
     <a href="#awards">Awards</a>
     <a class="cv" href="cv.pdf">CV</a>
-    <button type="button" id="theme">Light mode</button>
+    <button type="button" id="theme" aria-label="Switch to light mode"></button>
   </nav>
 
   <div class="page">
@@ -271,12 +274,12 @@ body::before {
       <section id="experience">
         <h2>Experience</h2>
         <div class="items">
-          <details class="item"><summary><span class="tile" style="background:#841617">OU</span><span class="text"><h3>Graduate Teaching & Research assistant</h3><p class="org">University of Oklahoma</p></span><span class="yr">2020 to now</span><span class="plus" aria-hidden="true"></span></summary>
-            <p class="more">With SecretLab I study the privacy side of email marketing, and I now use retrieval-augmented generation to analyze and improve datasets for Swahili, Zulu, and Yoruba. Earlier, with the OU Data Lab, I used historical data to look at how smart city projects affected gentrification, income and education, with St. Louis as a case study.</p></details>
+          <details class="item"><summary><span class="tile" style="background:#841617">OU</span><span class="text"><h3>Graduate research assistant</h3><p class="org">University of Oklahoma</p></span><span class="yr">2020 to now</span><span class="plus" aria-hidden="true"></span></summary>
+            <p class="more">With SecretLab I study the privacy side of email marketing, and I now use retrieval-augmented generation to analyze and improve datasets for Swahili, Zulu and Yoruba. Earlier, with the OU Data Lab, I used historical data to look at how smart city projects affected gentrification, income and education, with St. Louis as a case study.</p></details>
           <details class="item"><summary><span class="tile" style="background:#007ac2">Esri</span><span class="text"><h3>Research intern</h3><p class="org">Esri, Redlands, California</p></span><span class="yr">2022</span><span class="plus" aria-hidden="true"></span></summary>
             <p class="more">Built a method for comparing movement data against a street network, then used the Inrix dataset to suggest improvements to OpenStreetMap and StreetMap Premium. Cleaned and visualized the data with pandas, arcpy and ArcGIS.</p></details>
           <details class="item"><summary><span class="tile" style="background:#003a63">HU</span><span class="text"><h3>IT support specialist</h3><p class="org">Howard University</p></span><span class="yr">2017 to 2019</span><span class="plus" aria-hidden="true"></span></summary>
-            <p class="more"> Monitored the university and hospital networks for attacks with Netwrix and SIEM tools, handled more than five attempted security incidents, closed over 100 security tickets, and cleaned infected machines.</p></details>
+            <p class="more">Watched the university and hospital networks for attacks with Netwrix and SIEM tools, handled more than five attempted security incidents, closed over 100 security tickets and cleaned infected machines.</p></details>
           <details class="item"><summary><span class="tile" style="background:#1a73e8">G</span><span class="text"><h3>Google Tech Exchange</h3><p class="org">Google, Mountain View, California</p></span><span class="yr">2017</span><span class="plus" aria-hidden="true"></span></summary>
             <p class="more">Part of the first Google and Howard West class: 12 weeks on Google's campus and 12 credits of coursework, including machine learning. Built a search engine and Finesse University, an Android app for sharing course files, using Firebase for storage and sign-in.</p></details>
           <details class="item"><summary><span class="tile" style="background:#003a63">HU</span><span class="text"><h3>Resident assistant</h3><p class="org">Howard University</p></span><span class="yr">2016 to 2018</span><span class="plus" aria-hidden="true"></span></summary>
@@ -320,7 +323,7 @@ body::before {
       <section id="awards">
         <h2>Awards and talks</h2>
         <div class="items">
-          <details class="item"><summary><span class="tile" style="background:#0067b1">ACM</span><span class="text"><h3>Paper Presentation, ACM CODASPY</h3><p class="org">Pittsburgh</p></span><span class="yr">2025</span><span class="plus" aria-hidden="true"></span></summary>
+          <details class="item"><summary><span class="tile" style="background:#0067b1">ACM</span><span class="text"><h3>Oral paper, ACM CODASPY</h3><p class="org">Pittsburgh</p></span><span class="yr">2025</span><span class="plus" aria-hidden="true"></span></summary>
             <p class="more">“Why You’ve Got Mail,” our study of email marketing and inbox privacy, was presented as an oral paper.</p></details>
           <details class="item"><summary><span class="tile" style="background:#005ea2">NSF</span><span class="text"><h3>NSF Travel Grant</h3><p class="org">ACM CODASPY</p></span><span class="yr">2025</span><span class="plus" aria-hidden="true"></span></summary>
             <p class="more">Funded travel to the 15th ACM Conference on Data and Application Security and Privacy.</p></details>
@@ -348,7 +351,8 @@ body::before {
 <script>
 const root = document.documentElement, btn = document.getElementById("theme");
 const isLight = () => root.dataset.theme ? root.dataset.theme === "light" : matchMedia("(prefers-color-scheme: light)").matches;
-const label = () => { btn.textContent = isLight() ? "Dark mode" : "Light mode"; };
+const icons = { sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>', moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' };
+const label = () => { const light = isLight(); btn.innerHTML = light ? icons.moon : icons.sun; btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode"); btn.title = btn.getAttribute("aria-label"); };
 btn.addEventListener("click", () => {
   root.dataset.theme = isLight() ? "dark" : "light";
   try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
